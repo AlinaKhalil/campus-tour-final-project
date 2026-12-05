@@ -4,69 +4,127 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CampusAI - FAST-NUCES CFD</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#1c2333;--muted:#64708a;--line:#e1e6f0;--brand:#2455d6;--brand2:#e8eefc;--ok:#13795b;--okbg:#e3f6ee;--bad:#b3261e;--badbg:#fdeceb;--warn:#8a5a00;--warnbg:#fff3d6}
+:root{--bg:#f1f6fb;--ink:#0c2a4d;--muted:#566b86;--line:#d9e5f2;--blue:#16498C;--violet:#0093DD;--yellow:#F2B705;--coral:#d93025;--teal:#048C34;--lilac:#e6f1fb;--mint:#e2f5e8;--peach:#fdeaea;--ok:#046b28;--okbg:#e2f5e8;--bad:#d1304a;--badbg:#fdeaea;--warn:#8a5a00;--warnbg:#fff3c4}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
-header{background:var(--brand);color:#fff;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header h1{margin:0;font-size:18px;font-weight:650}
-header small{opacity:.85;font-weight:400}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);font-size:15px;line-height:1.45;background:radial-gradient(900px 400px at 0% 0%,#dbeafa 0%,transparent 60%),radial-gradient(800px 400px at 100% 10%,#e3f3ff 0%,transparent 60%),var(--bg);min-height:100vh}
+h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,system-ui,sans-serif}
+header{background:linear-gradient(90deg,#0c2a4d,#16498C);color:#fff;padding:14px 26px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:22px;font-weight:700;display:flex;align-items:center;gap:12px}
+header h1 .mark{background:var(--yellow);color:var(--ink);border-radius:10px;padding:2px 12px;display:inline-block}
+header small{color:#bcd6ee;font-weight:400;font-size:13px;font-family:Inter,sans-serif}
 .who{display:flex;align-items:center;gap:10px;font-size:14px}
-nav{background:#fff;border-bottom:1px solid var(--line);padding:0 14px;display:flex;gap:2px;overflow-x:auto}
-nav button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;font:inherit;color:var(--muted);cursor:pointer;white-space:nowrap}
-nav button.on{color:var(--brand);border-bottom-color:var(--brand);font-weight:600}
-main{max-width:920px;margin:20px auto;padding:0 16px 40px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
-h2{margin:0 0 12px;font-size:18px}
-h3{margin:16px 0 8px;font-size:15px}
-label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
-input,select,textarea{width:100%;padding:9px 10px;border:1px solid #c9d1e3;border-radius:8px;font:inherit;background:#fff}
+nav{padding:18px 20px 4px;display:flex;gap:8px;flex-wrap:wrap;max-width:960px;margin:0 auto}
+nav button{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 16px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;white-space:nowrap;transition:all .15s;box-shadow:0 2px 6px rgba(12,42,77,.05)}
+nav button:hover{transform:translateY(-2px);border-color:var(--blue);color:var(--blue)}
+nav button.on{background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(22,73,140,.35)}
+main{max-width:920px;margin:14px auto;padding:0 16px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:20px;box-shadow:0 14px 34px rgba(22,73,140,.09);animation:pop .3s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h2{margin:0 0 12px;font-size:24px;letter-spacing:-.5px}
+h3{margin:16px 0 8px;font-size:17px}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid #cbdcec;border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(22,73,140,.15)}
 input[type=checkbox]{width:auto;margin-right:6px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-button.btn{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer;margin-top:12px}
-button.btn:hover{filter:brightness(1.1)}
-button.btn.alt{background:var(--brand2);color:var(--brand)}
-button.btn.red{background:var(--badbg);color:var(--bad)}
-button.btn.sm{padding:5px 10px;margin:0;font-size:13px}
-.msg{padding:10px 12px;border-radius:8px;margin:12px 0;font-size:14px}
-.msg.ok{background:var(--okbg);color:var(--ok)}
-.msg.bad{background:var(--badbg);color:var(--bad)}
-.msg.info{background:var(--brand2);color:var(--brand)}
-.item{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.item .t{font-weight:600}
+button.btn{background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;border:0;border-radius:12px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer;margin-top:12px;box-shadow:0 8px 18px rgba(22,73,140,.30);transition:transform .12s,box-shadow .12s}
+button.btn:hover{transform:translateY(-2px);box-shadow:0 12px 22px rgba(22,73,140,.38)}
+button.btn:active{transform:translateY(1px);box-shadow:0 3px 8px rgba(22,73,140,.3)}
+button.btn.alt{background:var(--lilac);color:var(--blue);box-shadow:none}
+button.btn.red{background:var(--peach);color:var(--bad);box-shadow:none}
+button.btn.sm{padding:6px 14px;margin:0;font-size:13px}
+.msg{padding:12px 15px;border-radius:14px;margin:12px 0;font-size:14px;font-weight:600;animation:pop .25s ease;border-left:5px solid}
+.msg.ok{background:var(--okbg);color:var(--ok);border-color:var(--teal)}
+.msg.bad{background:var(--badbg);color:var(--bad);border-color:var(--coral)}
+.msg.info{background:var(--lilac);color:var(--blue);border-color:var(--blue)}
+.item{border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin:12px 0;display:flex;gap:14px;align-items:center;background:#fff;transition:all .15s}
+.item:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(22,73,140,.12);border-color:#b6d1ea}
+.item .grow{flex:1;min-width:0}
+.item .t{font-weight:700;font-size:16px}
 .item .s{color:var(--muted);font-size:13.5px}
-.tag{display:inline-block;background:var(--brand2);color:var(--brand);border-radius:20px;padding:1px 9px;font-size:12px;margin:2px 3px 0 0}
-.pill{display:inline-block;border-radius:20px;padding:1px 9px;font-size:12px;font-weight:600}
+.ico{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:27px;flex:none;background:#fff1c2}
+.ico.c1{background:var(--mint)}.ico.c2{background:var(--peach)}.ico.c3{background:var(--lilac)}
+.date{width:58px;border-radius:14px;text-align:center;flex:none;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 4px 10px rgba(22,73,140,.1)}
+.date span{display:block;background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 0}
+.date b{display:block;font-size:22px;padding:2px 0;font-family:"Space Grotesk",sans-serif}
+.bar{height:8px;border-radius:6px;margin:8px 0 4px;background:#e6f1fb;overflow:hidden;max-width:220px}
+.bar i{display:block;height:100%;border-radius:6px}
+.tag{display:inline-block;background:var(--lilac);color:var(--blue);border-radius:6px;padding:1px 10px;font-size:11.5px;font-weight:600;margin:3px 4px 0 0}
+.pill{display:inline-block;border-radius:6px;padding:1px 10px;font-size:11.5px;font-weight:700;vertical-align:middle}
 .pill.ok{background:var(--okbg);color:var(--ok)}.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--warnbg);color:var(--warn)}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
-th{color:var(--muted);font-weight:600;font-size:13px}
-.route{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
-.stop{background:var(--brand2);color:var(--brand);border-radius:8px;padding:4px 10px;font-weight:600;font-size:14px}
-.arrow{color:var(--muted)}
-.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.menu button{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;text-align:left;font:inherit;cursor:pointer}
-.menu button:hover{border-color:var(--brand);background:var(--brand2)}
-.menu b{display:block;margin-bottom:4px}
-.menu span{color:var(--muted);font-size:13.5px}
-.center{max-width:420px;margin:30px auto}
-.links{display:flex;justify-content:space-between;margin-top:14px;font-size:14px}
-a{color:var(--brand);cursor:pointer}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 8px}
+.stop{background:#0093DD;color:#fff;border-radius:8px;padding:5px 13px;font-weight:700;font-size:14px}
+.stop:first-child{background:var(--blue)}
+.stop:last-child{background:#048C34}
+.arrow{color:var(--muted);font-weight:700}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.menu button{border:0;border-radius:20px;padding:18px;text-align:left;font:inherit;cursor:pointer;color:#fff;transition:transform .15s,box-shadow .15s;box-shadow:0 10px 24px rgba(12,42,77,.15)}
+
+.menu button:nth-child(4n+1){background:linear-gradient(135deg,#16498C,#0093DD)}
+.menu button:nth-child(4n+2){background:linear-gradient(135deg,#048C34,#2fae5c)}
+.menu button:nth-child(4n+3){background:linear-gradient(135deg,#F2B705,#f7cf4a);color:var(--ink)}
+.menu button:nth-child(4n+4){background:linear-gradient(135deg,#0093DD,#4db8ee)}
+.menu button:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 18px 32px rgba(12,42,77,.22)}
+.menu .big{display:block;font-size:34px;margin-bottom:6px}
+.menu b{display:block;margin-bottom:2px;font-size:17px;font-family:"Space Grotesk",sans-serif}
+.menu span{font-size:13.5px;opacity:.92}
+.center{max-width:440px;margin:24px auto}
+.links{display:flex;justify-content:space-between;margin-top:14px;font-size:14px;font-weight:600}
+a{color:var(--blue);cursor:pointer}
 footer{text-align:center;color:var(--muted);font-size:12.5px;padding:10px 0 30px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.tabs button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 14px;font:inherit;cursor:pointer}
-.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 15px;font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hero{border-radius:24px;overflow:hidden;box-shadow:0 18px 40px rgba(22,73,140,.28);margin-bottom:20px;background:linear-gradient(180deg,#0c2a4d 0%,#16498C 45%,#0093DD 100%);display:flex;flex-direction:column}
+.hero svg{display:block;width:100%;height:auto}
+.hero .txt{order:-1;padding:24px 28px 0;color:#fff}
+.hero .txt b{display:block;font-family:"Space Grotesk",sans-serif;font-size:32px;letter-spacing:-1px;line-height:1.1}
+.hero .txt span{font-size:15px;font-weight:500;color:#d7e9fa}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.slot{border-radius:14px;padding:9px 13px;font-weight:600;font-size:14px}
+.slot small{display:block;font-weight:700;font-size:12px}
+.slot.free{background:var(--mint);color:#046b28}.slot.busy{background:var(--peach);color:var(--bad)}
+#bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#bg .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+#bg .b1{width:420px;height:420px;background:#0093DD;left:-120px;top:60px}
+#bg .b2{width:380px;height:380px;background:#F2B705;right:-100px;top:240px;animation-delay:-6s;opacity:.4}
+#bg .b3{width:460px;height:460px;background:#048C34;left:30%;bottom:-220px;animation-delay:-11s;opacity:.35}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,-50px) scale(1.15)}}
+#bg .fl{position:absolute;font-size:34px;opacity:.4;animation:bob 6s ease-in-out infinite alternate;will-change:transform}
+@keyframes bob{from{transform:translateY(0) rotate(-8deg)}to{transform:translateY(-26px) rotate(8deg)}}
+#bg .layer{position:absolute;inset:0;transition:transform .25s ease-out}
+header,nav,main,footer{position:relative;z-index:1}
+.card{background:rgba(255,255,255,.88);backdrop-filter:blur(8px)}
+@media (prefers-reduced-motion:reduce){#bg .blob,#bg .fl{animation:none}}
+.mapbox{background:#eaf4fb;border:1px solid #c9dcec;margin:10px 0;overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox .nd{cursor:pointer}
+.mapbox .nd rect{transition:transform .15s}
+.mapbox .nd:hover rect{transform:scale(1.25)}
+.mapbox .nd text{font:700 11px Inter,Arial,sans-serif;fill:#0c2a4d;pointer-events:none}
+.mapbox .rt{stroke-dasharray:10 8;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-18}}
+.maphint{font-size:13px;color:#64708a}
+.conf{position:fixed;top:-30px;font-size:26px;pointer-events:none;z-index:99;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+@media(max-width:560px){.hero .txt b{font-size:24px}}
 </style>
 </head>
 <body>
+<div id="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="layer" id="bgl"></div></div>
 <header>
-  <h1>CampusAI <small>Intelligent University Campus Assistant &middot; FAST-NUCES CFD</small></h1>
+  <h1><span class="mark">CampusAI</span> <small>Intelligent University Campus Assistant &middot; FAST-NUCES CFD</small></h1>
   <div class="who" id="who"></div>
 </header>
 <nav id="nav"></nav>
 <main id="main"></main>
-<footer>This page talks to your C++ program &middot; all data is saved in its txt files</footer>
+<footer>Made for FAST-NUCES CFD &middot; Graphs, Queues, BST and Hash Tables, powered by C++</footer>
 
 <script>
 // ================= talking to the C++ program =================
@@ -89,11 +147,42 @@ function val(id){ var e = document.getElementById(id); return e ? e.value.trim()
 function chk(id){ var e = document.getElementById(id); return e && e.checked ? '1' : '0'; }
 function ymd(id){ return val(id).replace(/-/g, ''); }
 
+
+var ICONS = {LIBRARY:'📚', STUDY_ROOM:'🪑', STUDY_AREA:'📖', LAB:'💻', FOOD:'🍔', SPORTS:'⚽', PRAYER:'🕌', MEDICAL:'🏥', OFFICE:'🏢', SERVICE:'🛎️', TRANSPORT:'🚌', EVENT_HALL:'🎭'};
+var EVICONS = {CAREER:'💼', COMPETITION:'🏆', CULTURAL:'🎶', EXPO:'🔬', SOCIAL:'🎉', SPORTS:'⚽', WORKSHOP:'🛠️'};
+function icoFor(map, key, i){ return '<div class="ico c' + (i % 4) + '">' + (map[key] || '📍') + '</div>'; }
+function barHtml(p){ var c = p >= 80 ? 'linear-gradient(90deg,#d93025,#f08a24)' : p >= 50 ? 'linear-gradient(90deg,#F2B705,#e09b00)' : 'linear-gradient(90deg,#048C34,#0093DD)'; return '<div class="bar"><i style="width:' + Math.min(p,100) + '%;background:' + c + '"></i></div>'; }
+function heroHtml(big, small){
+  return '<div class="hero"><svg viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+    
+    '<g fill="#fff"><circle cx="420" cy="30" r="2.5"/><circle cx="500" cy="62" r="2"/><circle cx="610" cy="26" r="2.5"/><circle cx="690" cy="90" r="2"/><circle cx="340" cy="70" r="2"/><circle cx="260" cy="24" r="2"/><circle cx="820" cy="30" r="2"/><circle cx="560" cy="108" r="1.8"/></g>' +
+    '<circle cx="770" cy="70" r="28" fill="#F2B705"/><circle cx="782" cy="56" r="26" fill="#0093DD" opacity=".0"/>' +
+    '<path d="M0 205 Q220 150 440 195 T880 178 V250 H0Z" fill="#048C34"/><path d="M0 225 Q260 190 520 220 T880 210 V250 H0Z" fill="#0a7a35"/>' +
+    '<rect x="110" y="130" width="160" height="80" rx="4" fill="#e6f1fb"/><polygon points="98,132 190,92 282,132" fill="#F2B705"/>' +
+    '<g fill="#F2B705"><rect x="130" y="148" width="20" height="30" rx="3"/><rect x="170" y="148" width="20" height="30" rx="3"/><rect x="210" y="148" width="20" height="30" rx="3"/></g>' +
+    '<rect x="350" y="76" width="64" height="134" rx="4" fill="#cfe3f6"/><polygon points="342,78 382,36 422,78" fill="#F2B705"/><circle cx="382" cy="108" r="16" fill="#fff"/><path d="M382 97V108H392" fill="none" stroke="#0c2a4d" stroke-width="3" stroke-linecap="round"/>' +
+    '<rect x="500" y="136" width="170" height="74" rx="4" fill="#f4f6ff"/><g fill="#F2B705"><rect x="520" y="154" width="28" height="22" rx="3"/><rect x="566" y="154" width="28" height="22" rx="3"/><rect x="612" y="154" width="28" height="22" rx="3"/></g>' +
+    '<rect x="745" y="158" width="12" height="52" fill="#7a4a24"/><circle cx="751" cy="146" r="30" fill="#0a6b2a"/>' +
+    '<rect x="55" y="168" width="10" height="42" fill="#7a4a24"/><circle cx="60" cy="156" r="26" fill="#0a6b2a"/>' +
+    '<path d="M300 250 Q390 222 470 238 T700 232 T880 246" fill="none" stroke="#F2B705" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>' +
+    '<g transform="translate(690 196)"><path d="M0 0 C-20 -26 -20 -50 0 -52 C20 -50 20 -26 0 0Z" fill="#d93025"/><circle cx="0" cy="-34" r="7" fill="#fff"/></g>' +
+    '</svg><div class="txt"><b>' + big + '</b><span>' + small + '</span></div></div>';
+}
+function confetti(){
+  var set = ['🎉','✨','🎊','⭐','💛','🩵'];
+  for (var i = 0; i < 26; i++){
+    var e = document.createElement('div'); e.className = 'conf'; e.textContent = set[i % set.length];
+    e.style.left = Math.random() * 100 + 'vw'; e.style.animationDelay = Math.random() * 0.5 + 's'; e.style.fontSize = (18 + Math.random() * 20) + 'px';
+    document.body.appendChild(e); setTimeout(function(x){ x.remove(); }, 2800, e);
+  }
+}
+var wantConfetti = false;
+
 var locs = [], user = null, view = 'login', tab = '', note = null;
 function locName(i){ return locs[i] || 'Unknown'; }
 function locOptions(sel){ return locs.map(function(n, i){ return '<option value="' + i + '"' + (i === sel ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join(''); }
 function setNote(kind, text){ note = {kind:kind, text:text}; }
-function noteHtml(){ var h = note ? '<div class="msg ' + note.kind + '">' + esc(note.text) + '</div>' : ''; note = null; return h; }
+function noteHtml(){ if (note && note.kind === 'ok' && /booked|Registered successfully|submitted|Event added|Facility added/.test(note.text)) wantConfetti = true; var h = note ? '<div class="msg ' + note.kind + '">' + esc(note.text) + '</div>' : ''; note = null; return h; }
 function routeHtml(path, metres){
   return '<div class="route">' + path.map(function(id){ return '<span class="stop">' + esc(locName(id)) + '</span>'; }).join('<span class="arrow">&rarr;</span>') + '</div>' +
     '<div class="s">' + (path.length - 1) + ' stop(s) &middot; ' + metres + ' m &middot; about ' + Math.ceil(metres/80) + ' min walk</div>';
@@ -106,20 +195,20 @@ function evFrom(it){ var p = it.line.split('|'); return {id:+p[0], title:p[1], o
 function go(v, t){ view = v; tab = t || ''; return render(); }
 async function render(){
   var items = [];
-  if (user && user.role === 'STUDENT') items = [['home','Home'],['nav','Navigate'],['fac','Facilities'],['rec','Recommend'],['book','Booking'],['events','Events'],['req','Requests'],['dash','Dashboard']];
-  else if (user && user.role === 'ADMIN') items = [['ahome','Home'],['afac','Facilities'],['aevents','Events'],['areq','Requests']];
-  else if (view === 'guest') items = [['guest','Navigate']];
+  if (user && user.role === 'STUDENT') items = [['home','🏠 Home'],['nav','🧭 Navigate'],['fac','🏫 Facilities'],['rec','✨ Recommend'],['book','📅 Booking'],['events','🎉 Events'],['req','🛠️ Requests'],['dash','📊 Dashboard']];
+  else if (user && user.role === 'ADMIN') items = [['ahome','🏠 Home'],['afac','🏫 Facilities'],['aevents','🎉 Events'],['areq','🛠️ Requests']];
+  else if (view === 'guest') items = [['guest','🧭 Navigate']];
   document.getElementById('nav').innerHTML = items.map(function(x){ return '<button class="' + (view === x[0] ? 'on' : '') + '" onclick="go(\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('');
   document.getElementById('who').innerHTML = user ? esc(user.name) + ' (' + esc(user.id) + ') <button class="btn alt sm" onclick="logout()">Logout</button>' : (view === 'guest' ? 'Guest <button class="btn alt sm" onclick="logout()">Exit guest</button>' : '');
   var screens = {login:vLogin, register:vRegister, guest:vNav, home:vHome, nav:vNav, fac:vFac, rec:vRec, book:vBook, events:vEvents, req:vReq, dash:vDash, ahome:vAHome, afac:vAFac, aevents:vAEvents, areq:vAReq};
-  try { document.getElementById('main').innerHTML = await screens[view](); }
+  try { document.getElementById('main').innerHTML = await screens[view](); drawMap(null); if (wantConfetti){ wantConfetti = false; confetti(); } }
   catch (e) { document.getElementById('main').innerHTML = '<div class="card"><div class="msg bad">Cannot reach the C++ program. Start it, choose option 2, and open http://localhost:8080</div></div>'; }
 }
 function logout(){ user = null; view = 'login'; note = null; render(); }
 
 // ---- login / register ----
 async function vLogin(){
-  return '<div class="card center"><h2>Login</h2>' + noteHtml() +
+  return heroHtml('Lost on campus?<br>Not anymore.', 'Routes, rooms, events and help, all in one place.') + '<div class="card center"><h2>Login 👋</h2>' + noteHtml() +
     '<label>ID / Roll no</label><input id="lid" placeholder="23F-3041" onkeydown="if(event.key===\'Enter\')doLogin()">' +
     '<label>Password</label><input id="lpw" type="password" onkeydown="if(event.key===\'Enter\')doLogin()">' +
     '<button class="btn" onclick="doLogin()">Login</button>' +
@@ -133,7 +222,7 @@ async function doLogin(){
   tries++; setNote('bad', tries >= 3 ? 'Too many wrong tries (' + tries + '). Check your ID and password.' : 'Wrong ID or password (' + tries + '/3)'); render();
 }
 async function vRegister(){
-  return '<div class="card center"><h2>Register</h2>' + noteHtml() +
+  return '<div class="card center"><h2>Join CampusAI 🎓</h2>' + noteHtml() +
     '<label>Roll no</label><input id="rroll" placeholder="23F-3041"><label>Full name</label><input id="rname">' +
     '<div class="row"><div><label>Program</label><select id="rprog"><option>BSCS</option><option>BSSE</option><option>BSAI</option><option>BSEE</option><option>BBA</option></select></div>' +
     '<div><label>Batch year</label><input id="rbatch" type="number" value="2023"></div></div>' +
@@ -148,19 +237,46 @@ async function doRegister(){
 }
 
 // ---- home ----
-function menuHtml(cards){ return '<div class="menu">' + cards.map(function(c){ return '<button onclick="go(\'' + c[0] + '\')"><b>' + c[1] + '</b><span>' + c[2] + '</span></button>'; }).join('') + '</div>'; }
+var MENUICON = {nav:'🧭', fac:'🏫', rec:'✨', book:'📅', events:'🎉', req:'🛠️', dash:'📊', afac:'🏫', aevents:'🎉', areq:'🛠️'};
+function menuHtml(cards){ return '<div class="menu">' + cards.map(function(c){ return '<button onclick="go(\'' + c[0] + '\')"><span class="big">' + MENUICON[c[0]] + '</span><b>' + c[1] + '</b><span>' + c[2] + '</span></button>'; }).join('') + '</div>'; }
 async function vHome(){
-  return '<div class="card"><h2>Welcome, ' + esc(user.name) + '</h2>' + noteHtml() + '<div style="color:#64708a;margin-bottom:12px">' + esc(user.profile) + '</div>' +
+  return heroHtml('Hey ' + esc(user.name.split(' ')[0]) + '!', 'Where to today?') + '<div class="card"><h2>Welcome, ' + esc(user.name) + '</h2>' + noteHtml() + '<div style="color:#64708a;margin-bottom:12px">' + esc(user.profile) + '</div>' +
     menuHtml([['nav','Navigate','Route between places and the campus tour'],['fac','Facilities','Search by name, tag or ID'],['rec','Recommend','Tell us what you need'],['book','Booking','Book rooms, courts and the ground'],['events','Events','Upcoming events and registration'],['req','Requests','Report a problem'],['dash','Dashboard','Your bookings, events and requests']]) + '</div>';
 }
 async function vAHome(){
-  return '<div class="card"><h2>Admin: ' + esc(user.name) + '</h2>' + noteHtml() + '<div style="color:#64708a;margin-bottom:12px">' + esc(user.profile) + '</div>' +
+  return heroHtml('Admin desk', 'Keep the campus running smoothly.') + '<div class="card"><h2>Admin: ' + esc(user.name) + '</h2>' + noteHtml() + '<div style="color:#64708a;margin-bottom:12px">' + esc(user.profile) + '</div>' +
     menuHtml([['afac','Facilities','Add, update occupancy, remove'],['aevents','Events','Add, cancel, list all events'],['areq','Requests','Process the request queue']]) + '</div>';
 }
 
+
+var MAPXY = [[70,440],[70,320],[210,470],[210,330],[370,240],[370,120],[520,120],[250,170],[330,400],[560,320],[500,230],[450,410],[740,190],[820,290],[790,410],[610,460],[720,490]];
+var MAPEDGES = [[0,1],[0,2],[1,3],[2,3],[3,4],[3,8],[3,11],[4,5],[4,6],[4,7],[4,9],[4,10],[4,12],[5,6],[5,7],[6,11],[7,10],[8,9],[9,10],[9,11],[9,15],[12,13],[12,14],[13,14],[14,16],[15,16]];
+var MAPCOL = {ENTRY:'#16498C',TRANSPORT:'#0093DD',ADMIN:'#16498C',OPEN:'#048C34',ACADEMIC:'#16498C',EVENT:'#0093DD',FOOD:'#F2B705',PRAYER:'#0093DD',HEALTH:'#d33',SPORTS:'#048C34',HOSTEL:'#048C34'};
+var MAPTYPE = ['ENTRY','ENTRY','TRANSPORT','ADMIN','OPEN','ACADEMIC','ACADEMIC','ACADEMIC','EVENT','FOOD','PRAYER','HEALTH','SPORTS','SPORTS','HOSTEL','HOSTEL','FOOD'];
+var mapPicks = 0;
+function drawMap(path){
+  var box = document.getElementById('mapBox'); if (!box) return;
+  var from = +val('nfrom'), to = +val('nto'), on = {}, i;
+  if (path) for (i = 0; i < path.length - 1; i++){ on[path[i] + '-' + path[i+1]] = 1; on[path[i+1] + '-' + path[i]] = 1; }
+  var s = '<svg viewBox="0 0 900 540">', e;
+  for (i = 0; i < MAPEDGES.length; i++){ e = MAPEDGES[i]; s += '<line x1="' + MAPXY[e[0]][0] + '" y1="' + MAPXY[e[0]][1] + '" x2="' + MAPXY[e[1]][0] + '" y2="' + MAPXY[e[1]][1] + '" stroke="#b6cde0" stroke-width="5"/>'; }
+  for (i = 0; i < MAPEDGES.length; i++){ e = MAPEDGES[i]; if (on[e[0] + '-' + e[1]]) s += '<line class="rt" x1="' + MAPXY[e[0]][0] + '" y1="' + MAPXY[e[0]][1] + '" x2="' + MAPXY[e[1]][0] + '" y2="' + MAPXY[e[1]][1] + '" stroke="#F2B705" stroke-width="7"/>'; }
+  for (i = 0; i < MAPXY.length; i++){
+    var x = MAPXY[i][0], y = MAPXY[i][1], ring = i === from ? '#048C34' : i === to ? '#d33' : '#fff', w = (i === from || i === to) ? 4 : 2;
+    s += '<g class="nd" onclick="mapPick(' + i + ')"><rect x="' + (x-13) + '" y="' + (y-13) + '" width="26" height="26" fill="' + MAPCOL[MAPTYPE[i]] + '" stroke="' + ring + '" stroke-width="' + w + '" style="transform-box:fill-box;transform-origin:center"/>' +
+      '<text x="' + x + '" y="' + (y+30) + '" text-anchor="middle">' + esc(locName(i)) + '</text></g>';
+  }
+  box.innerHTML = s + '</svg>';
+}
+function mapPick(i){
+  if (mapPicks % 2 === 0){ document.getElementById('nfrom').value = i; document.getElementById('routeOut').innerHTML = ''; drawMap(null); }
+  else { document.getElementById('nto').value = i; showRoute(); }
+  mapPicks++;
+}
 // ---- navigation ----
 async function vNav(){
   return '<div class="card"><h2>Navigate</h2>' + noteHtml() +
+    '<div class="maphint">Tap a place for From, then a second place for To.</div><div class="mapbox" id="mapBox"></div>' +
     '<div class="row"><div><label>From</label><select id="nfrom">' + locOptions(0) + '</select></div><div><label>To</label><select id="nto">' + locOptions(7) + '</select></div></div>' +
     '<button class="btn" onclick="showRoute()">Find route</button><div id="routeOut"></div></div>' +
     '<div class="card"><h2>Campus tour</h2><div class="row"><div><label>Start at</label><select id="tstart">' + locOptions(0) + '</select></div></div>' +
@@ -169,6 +285,7 @@ async function vNav(){
 async function showRoute(){
   var r = await api('route', {from:val('nfrom'), to:val('nto')});
   document.getElementById('routeOut').innerHTML = r.ok ? '<h3>Fewest stops</h3>' + routeHtml(r.path, r.metres) : '<div class="msg bad">No route found</div>';
+  drawMap(r.ok ? r.path : null);
 }
 async function showTour(){
   var r = await api('tour', {start:val('tstart')});
@@ -177,8 +294,9 @@ async function showTour(){
 
 // ---- facilities ----
 function facCard(f, route){
-  return '<div class="item"><div><div class="t">' + esc(f.name) + ' <span class="pill ' + (f.isOpen ? 'ok' : 'bad') + '">' + (f.isOpen ? 'OPEN' : 'CLOSED') + '</span></div>' +
-    '<div class="s">' + esc(locName(f.loc)) + ' &middot; ' + minToTime(f.open) + '-' + minToTime(f.close) + ' &middot; ' + f.pct + '% full (' + f.occ + '/' + f.cap + ') &middot; ' + esc(f.contact) + (f.bookable ? ' &middot; bookable' : '') + '</div>' +
+  return '<div class="item">' + icoFor(ICONS, f.cat, f.id.length) + '<div class="grow"><div class="t">' + esc(f.name) + ' <span class="pill ' + (f.isOpen ? 'ok' : 'bad') + '">' + (f.isOpen ? 'OPEN' : 'CLOSED') + '</span></div>' +
+    '<div class="s">' + esc(locName(f.loc)) + ' &middot; ' + minToTime(f.open) + '-' + minToTime(f.close) + ' &middot; ' + esc(f.contact) + (f.bookable ? ' &middot; bookable' : '') + '</div>' +
+    barHtml(f.pct) + '<div class="s">' + f.pct + '% full (' + f.occ + '/' + f.cap + ')</div>' +
     '<div>' + f.tags.map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div><div id="r_' + f.id + '"></div></div>' +
     '<div>' + (route ? '<button class="btn alt sm" onclick="routeTo(\'' + f.id + '\',' + f.loc + ')">Route here</button>' : '') + '</div></div>';
 }
@@ -212,7 +330,7 @@ async function doRec(){
   var r = await api('recommend', {loc:val('rloc'), need:recNeed});
   recList = r.items;
   document.getElementById('recOut').innerHTML = r.items.length ? '<h3>Top ' + r.items.length + '</h3>' + r.items.map(function(x, i){
-    return '<div class="item"><div><div class="t">' + (i+1) + '. ' + esc(x.text) + '</div><div class="s">score ' + x.score + ' &middot; ' + x.matches + ' tag match(es)</div><div id="rr' + i + '"></div></div><button class="btn sm" onclick="chooseRec(' + i + ')">Go here</button></div>'; }).join('')
+    return '<div class="item"><div class="ico c' + i + '">' + ['🥇','🥈','🥉'][i] + '</div><div class="grow"><div class="t">' + esc(x.text) + '</div><div class="s">score ' + x.score + ' &middot; ' + x.matches + ' tag match(es)</div><div id="rr' + i + '"></div></div><button class="btn sm" onclick="chooseRec(' + i + ')">Go here</button></div>'; }).join('')
     : '<div class="msg info">Nothing open and free matches that right now. Try words like study, food, prayer, gym, wifi.</div>';
 }
 async function chooseRec(i){
@@ -230,12 +348,19 @@ async function vBook(){
     '<div><label>Date</label><input id="bdate" type="date" value="' + date + '"></div>' +
     '<div><label>Slot (1-6)</label><select id="bslot"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div></div>' +
     '<button class="btn alt" onclick="showSlots()">Show slots</button> <button class="btn" onclick="doBook(\'book\')">Book / join waitlist</button> <button class="btn red" onclick="doBook(\'cancelbook\')">Cancel my booking</button>' +
-    '<pre id="slotsOut" style="background:#f4f6fb;border-radius:8px;padding:10px;margin-top:12px;display:none"></pre></div>' +
+    '<div id="slotsOut" style="display:none"></div></div>' +
     '<div class="card"><h2>My bookings</h2>' + (mine.lines.length ? mine.lines.map(function(l){ return '<div class="item">' + esc(l) + '</div>'; }).join('') : '<div class="s">No bookings yet.</div>') + '</div>';
 }
 async function showSlots(){
   var r = await api('slots', {fac:val('bfac'), date:ymd('bdate')}), o = document.getElementById('slotsOut');
-  o.style.display = 'block'; o.textContent = r.ok ? r.text : 'Unknown facility.';
+  o.style.display = 'block';
+  if (!r.ok){ o.textContent = 'Unknown facility.'; return; }
+  var lines = r.text.split('\n'), h = '<h3>' + esc(lines[0]) + '</h3><div class="slots">';
+  for (var i = 1; i < lines.length; i++){
+    var m = lines[i].match(/^(\d)\. (\S+)\s+(FREE|BOOKED)(.*)$/);
+    if (m) h += '<div class="slot ' + (m[3] === 'FREE' ? 'free' : 'busy') + '">' + m[1] + '. ' + m[2] + '<small>' + (m[3] === 'FREE' ? '✅ FREE' : '⛔ BOOKED') + esc(m[4]) + '</small></div>';
+  }
+  o.innerHTML = h + '</div>';
 }
 async function doBook(what){
   var r = await api(what, {fac:val('bfac'), date:ymd('bdate'), slot:val('bslot'), roll:user.id}), c = r.code, fac = val('bfac'), d = val('bdate'), s = val('bslot');
@@ -255,7 +380,8 @@ function eventCard(e, withReg, adminBtn){
     else if (e.reg >= e.cap) btn = '<span class="pill bad">Full</span>';
     else btn = '<button class="btn sm" onclick="regEvent(' + e.id + ')">Register</button>';
   }
-  return '<div class="item"><div><div class="t">[' + e.id + '] ' + esc(e.title) + '</div><div class="s">' + fmtDT(e.dt) + ' &middot; @ ' + esc(locName(e.loc)) + ' &middot; (' + e.reg + '/' + e.cap + ') &middot; ' + esc(e.org) + '</div></div><div>' + btn + '</div></div>';
+  var mon = MONTHS[(Math.floor(e.dt/1000000)%100)-1], day = pad(Math.floor(e.dt/10000)%100);
+  return '<div class="item"><div class="date"><span>' + mon + '</span><b>' + day + '</b></div><div class="grow"><div class="t">[' + e.id + '] ' + esc(e.title) + '</div><div class="s">' + (EVICONS[e.cat] || '🎈') + ' ' + fmtDT(e.dt) + ' &middot; @ ' + esc(locName(e.loc)) + ' &middot; (' + e.reg + '/' + e.cap + ') &middot; ' + esc(e.org) + '</div></div><div>' + btn + '</div></div>';
 }
 async function vEvents(){
   var t = tab || 'upcoming', head = '';
@@ -285,7 +411,7 @@ async function vReq(){
     '<div class="card"><h2>Track a request</h2><div class="row"><div><input id="tid" type="number" placeholder="Request ID" value="' + esc(val('tid')) + '"></div></div><button class="btn" onclick="go(\'req\',\'track\')">Track</button>' + tr + '</div>' +
     '<div class="card"><h2>My requests</h2>' + reqList(mine.items) + '</div>';
 }
-function reqList(items){ return items.length ? items.map(function(r){ return '<div class="item"><div><div class="t">' + esc(r.text) + '</div>' + (r.pos ? '<div class="s">Queue position: ' + r.pos + '</div>' : '') + '</div>' + pill(r.status) + '</div>'; }).join('') : '<div class="s">None yet.</div>'; }
+function reqList(items){ return items.length ? items.map(function(r){ return '<div class="item"><div class="ico c3">🛠️</div><div class="grow"><div class="t">' + esc(r.text) + '</div>' + (r.pos ? '<div class="s">Queue position: ' + r.pos + '</div>' : '') + '</div>' + pill(r.status) + '</div>'; }).join('') : '<div class="s">None yet.</div>'; }
 async function doSubmitReq(){
   if (!val('qdesc')){ setNote('bad', 'Please describe the problem.'); render(); return; }
   var r = await api('submitreq', {roll:user.id, cat:val('qcat'), loc:val('qloc'), desc:val('qdesc'), urgent:chk('qurg')});
@@ -349,6 +475,22 @@ async function doProcess(){
   setNote(r.ok ? 'ok' : 'info', r.ok ? 'Request #' + r.id + ' is now ' + r.status + '.' : 'The queue is empty.'); render();
 }
 
+
+(function(){
+  var icons = ['📚','🎓','🧭','📍','☕','🏫','💡','🗺️','🎒','✏️','🕌','⚽','💻','🚌'], layer = document.getElementById('bgl'), seed = 7;
+  function rnd(){ seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  for (var i = 0; i < icons.length; i++){
+    var s = document.createElement('span'); s.className = 'fl'; s.textContent = icons[i];
+    s.style.left = (rnd() * 92) + 'vw'; s.style.top = (rnd() * 90) + 'vh';
+    s.style.animationDuration = (5 + rnd() * 5) + 's'; s.style.animationDelay = (-rnd() * 6) + 's';
+    s.style.fontSize = (26 + rnd() * 26) + 'px';
+    layer.appendChild(s);
+  }
+  document.addEventListener('mousemove', function(e){
+    var x = (e.clientX / window.innerWidth - 0.5) * -40, y = (e.clientY / window.innerHeight - 0.5) * -40;
+    layer.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  });
+})();
 (async function(){ try { locs = (await api('locations')).locations; } catch (e) {} render(); })();
 </script>
 </body>
