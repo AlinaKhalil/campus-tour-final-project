@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Campus t.7080e9c1\\x64\\Debug\\queue.obj",
+            "outputs": [
+                "Campus t.7080e9c1\\x64\\Debug\\queue.h.obj.dt.module.json",
+                "Campus t.7080e9c1\\x64\\Debug\\queue.h.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}
