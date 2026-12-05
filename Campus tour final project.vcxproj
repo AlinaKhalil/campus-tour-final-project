@@ -18,6 +18,31 @@
       <Platform>x64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\campusapp_a.cpp" />
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\campusapp_b.cpp" />
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\campusgraph.cpp" />
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\user.cpp" />
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\usermanager.cpp" />
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\utils.cpp" />
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\webserver.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\campusapp.h" />
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\campusgraph.h" />
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\user.h" />
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\usermanager.h" />
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\utils.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="..\..\..\Downloads\CampusAI_project\CampusAI\users.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\Downloads\CampusAI_project\CampusAI\.gitignore" />
+    <None Include="..\..\..\Downloads\CampusAI_project\CampusAI\Campus tour final project.vcxproj" />
+    <None Include="..\..\..\Downloads\CampusAI_project\CampusAI\Campus tour final project.vcxproj.filters" />
+    <None Include="..\..\..\Downloads\CampusAI_project\CampusAI\README.md" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
@@ -122,15 +147,6 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
-  <ItemGroup>
-    <ClInclude Include="campusGraph.h" />
-    <ClInclude Include="Facility.h" />
-    <ClInclude Include="FacilitiesManager.h" />
-    <ClInclude Include="HashTable.h" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="Facilites.cpp" />
-  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

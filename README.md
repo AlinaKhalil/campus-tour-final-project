@@ -1,1 +1,0 @@
-# campusAI-fast-nuces-cfd

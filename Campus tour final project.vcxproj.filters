@@ -15,22 +15,52 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="campusGraph.h">
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\user.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\usermanager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\utils.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\webserver.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\campusapp_a.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\campusapp_b.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\campusgraph.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\user.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Facility.h">
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\usermanager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="FacilitiesManager.h">
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\utils.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="HashTable.h">
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\campusapp.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\campusgraph.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Facilites.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
+    <Text Include="..\..\..\Downloads\CampusAI_project\CampusAI\users.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\Downloads\CampusAI_project\CampusAI\.gitignore" />
+    <None Include="..\..\..\Downloads\CampusAI_project\CampusAI\README.md" />
+    <None Include="..\..\..\Downloads\CampusAI_project\CampusAI\Campus tour final project.vcxproj" />
+    <None Include="..\..\..\Downloads\CampusAI_project\CampusAI\Campus tour final project.vcxproj.filters" />
   </ItemGroup>
 </Project>
