@@ -1,0 +1,6 @@
+# id|roll|category|priority|locId|status|createdAt|resolvedAt|description|remark
+# categories: HOSTEL_MAINTENANCE LAB_PC_FAULT WIFI CLASSROOM_AC TRANSPORT CAFETERIA OTHER
+1001|23F-3041|HOSTEL_MAINTENANCE|URGENT|14|PENDING|202611200830|0|Room B-214 water leaking from ceiling|-
+1002|24F-0517|LAB_PC_FAULT|NORMAL|5|PENDING|202611201045|0|PC 17 in Computing Lab 1 not booting|-
+1003|23F-3102|WIFI|NORMAL|15|IN_PROGRESS|202611191900|0|Wi-Fi drops every evening on 2nd floor|Router replacement ordered
+1004|22F-8820|CLASSROOM_AC|NORMAL|6|RESOLVED|202611181100|202611181500|AC in room 2-05 not cooling|Gas refilled

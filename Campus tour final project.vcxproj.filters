@@ -36,6 +36,36 @@
     <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\campusgraph.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\facility.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\facilitymanager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\recommender.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\request.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\requestmanager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\eventbst.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\eventmanager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\event.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\bookingmanager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\user.h">
@@ -53,14 +83,57 @@
     <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\campusgraph.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\facility.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\facilitymanager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\hashtable.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\queue.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\recommender.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\request.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\requestmanager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\event.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\eventbst.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\eventmanager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\bookingmanager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Text Include="..\..\..\Downloads\CampusAI_project\CampusAI\users.txt" />
+    <Text Include="..\..\..\Downloads\CampusAI_project\CampusAI\facilities.txt" />
+    <Text Include="..\..\..\Downloads\CampusAI_project\CampusAI\locations.txt" />
+    <Text Include="..\..\..\Downloads\CampusAI_project\CampusAI\need_keywords.txt" />
+    <Text Include="..\..\..\Downloads\CampusAI_project\CampusAI\paths.txt" />
+    <Text Include="..\..\..\Downloads\CampusAI_project\CampusAI\recommend_log.txt" />
+    <Text Include="..\..\..\Downloads\CampusAI_project\CampusAI\requests.txt" />
+    <Text Include="..\..\..\Downloads\CampusAI_project\CampusAI\event_registrations.txt" />
+    <Text Include="..\..\..\Downloads\CampusAI_project\CampusAI\events.txt" />
+    <Text Include="..\..\..\Downloads\CampusAI_project\CampusAI\bookings.txt" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\..\Downloads\CampusAI_project\CampusAI\.gitignore" />
     <None Include="..\..\..\Downloads\CampusAI_project\CampusAI\README.md" />
     <None Include="..\..\..\Downloads\CampusAI_project\CampusAI\Campus tour final project.vcxproj" />
     <None Include="..\..\..\Downloads\CampusAI_project\CampusAI\Campus tour final project.vcxproj.filters" />
+    <None Include="..\..\..\Downloads\CampusAI_project\CampusAI\Campus tour final project.sln" />
   </ItemGroup>
 </Project>

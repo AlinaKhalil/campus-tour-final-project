@@ -19,26 +19,57 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\bookingmanager.cpp" />
     <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\campusapp_a.cpp" />
     <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\campusapp_b.cpp" />
     <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\campusgraph.cpp" />
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\event.cpp" />
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\eventbst.cpp" />
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\eventmanager.cpp" />
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\facility.cpp" />
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\facilitymanager.cpp" />
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\main.cpp" />
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\recommender.cpp" />
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\request.cpp" />
+    <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\requestmanager.cpp" />
     <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\user.cpp" />
     <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\usermanager.cpp" />
     <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\utils.cpp" />
     <ClCompile Include="..\..\..\Downloads\CampusAI_project\CampusAI\webserver.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\bookingmanager.h" />
     <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\campusapp.h" />
     <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\campusgraph.h" />
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\event.h" />
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\eventbst.h" />
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\eventmanager.h" />
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\facility.h" />
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\facilitymanager.h" />
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\hashtable.h" />
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\queue.h" />
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\recommender.h" />
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\request.h" />
+    <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\requestmanager.h" />
     <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\user.h" />
     <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\usermanager.h" />
     <ClInclude Include="..\..\..\Downloads\CampusAI_project\CampusAI\utils.h" />
   </ItemGroup>
   <ItemGroup>
+    <Text Include="..\..\..\Downloads\CampusAI_project\CampusAI\bookings.txt" />
+    <Text Include="..\..\..\Downloads\CampusAI_project\CampusAI\events.txt" />
+    <Text Include="..\..\..\Downloads\CampusAI_project\CampusAI\event_registrations.txt" />
+    <Text Include="..\..\..\Downloads\CampusAI_project\CampusAI\facilities.txt" />
+    <Text Include="..\..\..\Downloads\CampusAI_project\CampusAI\locations.txt" />
+    <Text Include="..\..\..\Downloads\CampusAI_project\CampusAI\need_keywords.txt" />
+    <Text Include="..\..\..\Downloads\CampusAI_project\CampusAI\paths.txt" />
+    <Text Include="..\..\..\Downloads\CampusAI_project\CampusAI\recommend_log.txt" />
+    <Text Include="..\..\..\Downloads\CampusAI_project\CampusAI\requests.txt" />
     <Text Include="..\..\..\Downloads\CampusAI_project\CampusAI\users.txt" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\..\Downloads\CampusAI_project\CampusAI\.gitignore" />
+    <None Include="..\..\..\Downloads\CampusAI_project\CampusAI\Campus tour final project.sln" />
     <None Include="..\..\..\Downloads\CampusAI_project\CampusAI\Campus tour final project.vcxproj" />
     <None Include="..\..\..\Downloads\CampusAI_project\CampusAI\Campus tour final project.vcxproj.filters" />
     <None Include="..\..\..\Downloads\CampusAI_project\CampusAI\README.md" />
@@ -49,6 +80,7 @@
     <ProjectGuid>{7080e9c1-6c20-4afc-98f1-e8720a05647d}</ProjectGuid>
     <RootNamespace>Campustourfinalproject</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>campusAI-fast-nuces-cfd</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">

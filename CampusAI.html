@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusAI - FAST-NUCES CFD</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1c2333;--muted:#64708a;--line:#e1e6f0;--brand:#2455d6;--brand2:#e8eefc;--ok:#13795b;--okbg:#e3f6ee;--bad:#b3261e;--badbg:#fdeceb;--warn:#8a5a00;--warnbg:#fff3d6}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+header{background:var(--brand);color:#fff;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:18px;font-weight:650}
+header small{opacity:.85;font-weight:400}
+.who{display:flex;align-items:center;gap:10px;font-size:14px}
+nav{background:#fff;border-bottom:1px solid var(--line);padding:0 14px;display:flex;gap:2px;overflow-x:auto}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;font:inherit;color:var(--muted);cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--brand);border-bottom-color:var(--brand);font-weight:600}
+main{max-width:920px;margin:20px auto;padding:0 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 12px;font-size:18px}
+h3{margin:16px 0 8px;font-size:15px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid #c9d1e3;border-radius:8px;font:inherit;background:#fff}
+input[type=checkbox]{width:auto;margin-right:6px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+button.btn{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer;margin-top:12px}
+button.btn:hover{filter:brightness(1.1)}
+button.btn.alt{background:var(--brand2);color:var(--brand)}
+button.btn.red{background:var(--badbg);color:var(--bad)}
+button.btn.sm{padding:5px 10px;margin:0;font-size:13px}
+.msg{padding:10px 12px;border-radius:8px;margin:12px 0;font-size:14px}
+.msg.ok{background:var(--okbg);color:var(--ok)}
+.msg.bad{background:var(--badbg);color:var(--bad)}
+.msg.info{background:var(--brand2);color:var(--brand)}
+.item{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.item .t{font-weight:600}
+.item .s{color:var(--muted);font-size:13.5px}
+.tag{display:inline-block;background:var(--brand2);color:var(--brand);border-radius:20px;padding:1px 9px;font-size:12px;margin:2px 3px 0 0}
+.pill{display:inline-block;border-radius:20px;padding:1px 9px;font-size:12px;font-weight:600}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--warnbg);color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:13px}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.stop{background:var(--brand2);color:var(--brand);border-radius:8px;padding:4px 10px;font-weight:600;font-size:14px}
+.arrow{color:var(--muted)}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.menu button{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;text-align:left;font:inherit;cursor:pointer}
+.menu button:hover{border-color:var(--brand);background:var(--brand2)}
+.menu b{display:block;margin-bottom:4px}
+.menu span{color:var(--muted);font-size:13.5px}
+.center{max-width:420px;margin:30px auto}
+.links{display:flex;justify-content:space-between;margin-top:14px;font-size:14px}
+a{color:var(--brand);cursor:pointer}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:10px 0 30px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 14px;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+</style>
+</head>
+<body>
+<header>
+  <h1>CampusAI <small>Intelligent University Campus Assistant &middot; FAST-NUCES CFD</small></h1>
+  <div class="who" id="who"></div>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer>This page talks to your C++ program &middot; all data is saved in its txt files</footer>
+
+<script>
+// ================= talking to the C++ program =================
+async function api(path, params){
+  var q = new URLSearchParams(params || {}).toString();
+  var r = await fetch('/api/' + path + (q ? '?' + q : ''));
+  return r.json();
+}
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+function nowDT(){ var d = new Date(); return d.getFullYear()*100000000 + (d.getMonth()+1)*1000000 + d.getDate()*10000 + d.getHours()*100 + d.getMinutes(); }
+function nowMin(){ var d = new Date(); return d.getHours()*60 + d.getMinutes(); }
+var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function minToTime(x){ return pad(Math.floor(x/60)) + ':' + pad(x%60); }
+function toMin(x){ if (String(x).indexOf(':') >= 0){ var p = x.split(':'); return +p[0]*60 + +p[1]; } return +x; }
+function fmtDT(dt){ return pad(Math.floor(dt/10000)%100) + ' ' + MONTHS[(Math.floor(dt/1000000)%100)-1] + ' ' + Math.floor(dt/100000000) + ', ' + pad(Math.floor(dt/100)%100) + ':' + pad(dt%100); }
+function fmtDate(d){ return pad(d%100) + ' ' + MONTHS[(Math.floor(d/100)%100)-1] + ' ' + Math.floor(d/10000); }
+function todayStr(add){ var d = new Date(); d.setDate(d.getDate() + (add || 0)); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
+function val(id){ var e = document.getElementById(id); return e ? e.value.trim() : ''; }
+function chk(id){ var e = document.getElementById(id); return e && e.checked ? '1' : '0'; }
+function ymd(id){ return val(id).replace(/-/g, ''); }
+
+var locs = [], user = null, view = 'login', tab = '', note = null;
+function locName(i){ return locs[i] || 'Unknown'; }
+function locOptions(sel){ return locs.map(function(n, i){ return '<option value="' + i + '"' + (i === sel ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join(''); }
+function setNote(kind, text){ note = {kind:kind, text:text}; }
+function noteHtml(){ var h = note ? '<div class="msg ' + note.kind + '">' + esc(note.text) + '</div>' : ''; note = null; return h; }
+function routeHtml(path, metres){
+  return '<div class="route">' + path.map(function(id){ return '<span class="stop">' + esc(locName(id)) + '</span>'; }).join('<span class="arrow">&rarr;</span>') + '</div>' +
+    '<div class="s">' + (path.length - 1) + ' stop(s) &middot; ' + metres + ' m &middot; about ' + Math.ceil(metres/80) + ' min walk</div>';
+}
+function pill(s){ var k = s === 'RESOLVED' ? 'ok' : s === 'REJECTED' ? 'bad' : 'warn'; return '<span class="pill ' + k + '">' + s + '</span>'; }
+function facFrom(it){ var p = it.line.split('|'); return {id:p[0], name:p[1], cat:p[2], loc:+p[3], cap:+p[4], occ:+p[5], open:toMin(p[6]), close:toMin(p[7]), bookable:p[8] === '1', tags:p[9] ? p[9].split(',') : [], contact:p[10], isOpen:it.open, pct:it.pct}; }
+function evFrom(it){ var p = it.line.split('|'); return {id:+p[0], title:p[1], org:p[2], cat:p[3], dt:+p[4], loc:+p[5], cap:+p[6], reg:+p[7], registered:it.registered}; }
+
+// ================= screens =================
+function go(v, t){ view = v; tab = t || ''; return render(); }
+async function render(){
+  var items = [];
+  if (user && user.role === 'STUDENT') items = [['home','Home'],['nav','Navigate'],['fac','Facilities'],['rec','Recommend'],['book','Booking'],['events','Events'],['req','Requests'],['dash','Dashboard']];
+  else if (user && user.role === 'ADMIN') items = [['ahome','Home'],['afac','Facilities'],['aevents','Events'],['areq','Requests']];
+  else if (view === 'guest') items = [['guest','Navigate']];
+  document.getElementById('nav').innerHTML = items.map(function(x){ return '<button class="' + (view === x[0] ? 'on' : '') + '" onclick="go(\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('');
+  document.getElementById('who').innerHTML = user ? esc(user.name) + ' (' + esc(user.id) + ') <button class="btn alt sm" onclick="logout()">Logout</button>' : (view === 'guest' ? 'Guest <button class="btn alt sm" onclick="logout()">Exit guest</button>' : '');
+  var screens = {login:vLogin, register:vRegister, guest:vNav, home:vHome, nav:vNav, fac:vFac, rec:vRec, book:vBook, events:vEvents, req:vReq, dash:vDash, ahome:vAHome, afac:vAFac, aevents:vAEvents, areq:vAReq};
+  try { document.getElementById('main').innerHTML = await screens[view](); }
+  catch (e) { document.getElementById('main').innerHTML = '<div class="card"><div class="msg bad">Cannot reach the C++ program. Start it, choose option 2, and open http://localhost:8080</div></div>'; }
+}
+function logout(){ user = null; view = 'login'; note = null; render(); }
+
+// ---- login / register ----
+async function vLogin(){
+  return '<div class="card center"><h2>Login</h2>' + noteHtml() +
+    '<label>ID / Roll no</label><input id="lid" placeholder="23F-3041" onkeydown="if(event.key===\'Enter\')doLogin()">' +
+    '<label>Password</label><input id="lpw" type="password" onkeydown="if(event.key===\'Enter\')doLogin()">' +
+    '<button class="btn" onclick="doLogin()">Login</button>' +
+    '<div class="links"><a onclick="go(\'register\')">Register (new student)</a><a onclick="go(\'guest\')">Continue as guest</a></div>' +
+    '<div style="margin-top:14px;color:#64708a;font-size:13px">Try: 23F-3041 / student123 &nbsp;or&nbsp; ADM-IT01 / admin123</div></div>';
+}
+var tries = 0;
+async function doLogin(){
+  var r = await api('login', {id:val('lid'), pw:val('lpw')});
+  if (r.ok){ user = r; tries = 0; setNote('ok', 'Welcome, ' + r.name + '!'); await go(r.role === 'ADMIN' ? 'ahome' : 'home'); return; }
+  tries++; setNote('bad', tries >= 3 ? 'Too many wrong tries (' + tries + '). Check your ID and password.' : 'Wrong ID or password (' + tries + '/3)'); render();
+}
+async function vRegister(){
+  return '<div class="card center"><h2>Register</h2>' + noteHtml() +
+    '<label>Roll no</label><input id="rroll" placeholder="23F-3041"><label>Full name</label><input id="rname">' +
+    '<div class="row"><div><label>Program</label><select id="rprog"><option>BSCS</option><option>BSSE</option><option>BSAI</option><option>BSEE</option><option>BBA</option></select></div>' +
+    '<div><label>Batch year</label><input id="rbatch" type="number" value="2023"></div></div>' +
+    '<label><input id="rhost" type="checkbox">Hostelite</label><label>Password (min 6 characters)</label><input id="rpw" type="password">' +
+    '<button class="btn" onclick="doRegister()">Create account</button> <button class="btn alt" onclick="go(\'login\')">Back</button></div>';
+}
+async function doRegister(){
+  var r = await api('register', {roll:val('rroll'), name:val('rname'), program:val('rprog'), batch:val('rbatch'), host:chk('rhost'), pw:val('rpw')});
+  var msgs = {'-1':'Invalid roll no, or batch does not match the roll no.', '-2':'This roll no is already registered.', '-3':'Password is too weak (minimum 6 characters).', '-4':'Please enter your name.'};
+  if (r.code === 0){ setNote('ok', 'Registered successfully. You can now login.'); await go('login'); }
+  else { setNote('bad', msgs[String(r.code)]); render(); }
+}
+
+// ---- home ----
+function menuHtml(cards){ return '<div class="menu">' + cards.map(function(c){ return '<button onclick="go(\'' + c[0] + '\')"><b>' + c[1] + '</b><span>' + c[2] + '</span></button>'; }).join('') + '</div>'; }
+async function vHome(){
+  return '<div class="card"><h2>Welcome, ' + esc(user.name) + '</h2>' + noteHtml() + '<div style="color:#64708a;margin-bottom:12px">' + esc(user.profile) + '</div>' +
+    menuHtml([['nav','Navigate','Route between places and the campus tour'],['fac','Facilities','Search by name, tag or ID'],['rec','Recommend','Tell us what you need'],['book','Booking','Book rooms, courts and the ground'],['events','Events','Upcoming events and registration'],['req','Requests','Report a problem'],['dash','Dashboard','Your bookings, events and requests']]) + '</div>';
+}
+async function vAHome(){
+  return '<div class="card"><h2>Admin: ' + esc(user.name) + '</h2>' + noteHtml() + '<div style="color:#64708a;margin-bottom:12px">' + esc(user.profile) + '</div>' +
+    menuHtml([['afac','Facilities','Add, update occupancy, remove'],['aevents','Events','Add, cancel, list all events'],['areq','Requests','Process the request queue']]) + '</div>';
+}
+
+// ---- navigation ----
+async function vNav(){
+  return '<div class="card"><h2>Navigate</h2>' + noteHtml() +
+    '<div class="row"><div><label>From</label><select id="nfrom">' + locOptions(0) + '</select></div><div><label>To</label><select id="nto">' + locOptions(7) + '</select></div></div>' +
+    '<button class="btn" onclick="showRoute()">Find route</button><div id="routeOut"></div></div>' +
+    '<div class="card"><h2>Campus tour</h2><div class="row"><div><label>Start at</label><select id="tstart">' + locOptions(0) + '</select></div></div>' +
+    '<button class="btn" onclick="showTour()">Start tour</button><div id="tourOut"></div></div>';
+}
+async function showRoute(){
+  var r = await api('route', {from:val('nfrom'), to:val('nto')});
+  document.getElementById('routeOut').innerHTML = r.ok ? '<h3>Fewest stops</h3>' + routeHtml(r.path, r.metres) : '<div class="msg bad">No route found</div>';
+}
+async function showTour(){
+  var r = await api('tour', {start:val('tstart')});
+  document.getElementById('tourOut').innerHTML = '<h3>' + r.order.length + ' places, each once</h3><div class="route">' + r.order.map(function(id, i){ return '<span class="stop">' + (i+1) + '. ' + esc(locName(id)) + '</span>'; }).join('<span class="arrow">&rarr;</span>') + '</div>';
+}
+
+// ---- facilities ----
+function facCard(f, route){
+  return '<div class="item"><div><div class="t">' + esc(f.name) + ' <span class="pill ' + (f.isOpen ? 'ok' : 'bad') + '">' + (f.isOpen ? 'OPEN' : 'CLOSED') + '</span></div>' +
+    '<div class="s">' + esc(locName(f.loc)) + ' &middot; ' + minToTime(f.open) + '-' + minToTime(f.close) + ' &middot; ' + f.pct + '% full (' + f.occ + '/' + f.cap + ') &middot; ' + esc(f.contact) + (f.bookable ? ' &middot; bookable' : '') + '</div>' +
+    '<div>' + f.tags.map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div><div id="r_' + f.id + '"></div></div>' +
+    '<div>' + (route ? '<button class="btn alt sm" onclick="routeTo(\'' + f.id + '\',' + f.loc + ')">Route here</button>' : '') + '</div></div>';
+}
+async function vFac(){
+  var mode = val('fmode') || 'name', q = val('fq'), from = val('ffrom') || '0';
+  var r = await api('facilities', tab === 'search' ? {mode:mode, q:q} : {mode:'all'});
+  var items = r.items.map(facFrom);
+  return '<div class="card"><h2>Facilities</h2>' + noteHtml() +
+    '<div class="row"><div><label>Search</label><input id="fq" value="' + esc(q) + '" placeholder="library, QUIET_STUDY, LIB-MAIN" onkeydown="if(event.key===\'Enter\')go(\'fac\',\'search\')"></div>' +
+    '<div><label>Search by</label><select id="fmode"><option value="name"' + (mode==='name'?' selected':'') + '>Name</option><option value="tag"' + (mode==='tag'?' selected':'') + '>Tag</option><option value="id"' + (mode==='id'?' selected':'') + '>ID</option></select></div>' +
+    '<div><label>I am at</label><select id="ffrom">' + locOptions(+from) + '</select></div></div>' +
+    '<button class="btn" onclick="go(\'fac\',\'search\')">Search</button> <button class="btn alt" onclick="go(\'fac\')">Show all</button>' +
+    (items.length ? items.map(function(f){ return facCard(f, true); }).join('') : '<div class="msg info">No facility found.</div>') + '</div>';
+}
+async function routeTo(id, loc){
+  var r = await api('route', {from:val('ffrom'), to:loc});
+  document.getElementById('r_' + id).innerHTML = r.ok ? routeHtml(r.path, r.metres) : '<div class="msg bad">No route found</div>';
+}
+
+// ---- recommend ----
+async function vRec(){
+  return '<div class="card"><h2>Recommend a place</h2>' + noteHtml() +
+    '<div class="row"><div><label>Where are you?</label><select id="rloc">' + locOptions(5) + '</select></div></div>' +
+    '<label>What do you need?</label><input id="rneed" placeholder="need a quiet place for my quiz" onkeydown="if(event.key===\'Enter\')doRec()">' +
+    '<button class="btn" onclick="doRec()">Recommend</button><div id="recOut"></div></div>';
+}
+var recList = [], recNeed = '';
+async function doRec(){
+  recNeed = val('rneed');
+  if (!recNeed){ document.getElementById('recOut').innerHTML = '<div class="msg bad">Please type what you need.</div>'; return; }
+  var r = await api('recommend', {loc:val('rloc'), need:recNeed});
+  recList = r.items;
+  document.getElementById('recOut').innerHTML = r.items.length ? '<h3>Top ' + r.items.length + '</h3>' + r.items.map(function(x, i){
+    return '<div class="item"><div><div class="t">' + (i+1) + '. ' + esc(x.text) + '</div><div class="s">score ' + x.score + ' &middot; ' + x.matches + ' tag match(es)</div><div id="rr' + i + '"></div></div><button class="btn sm" onclick="chooseRec(' + i + ')">Go here</button></div>'; }).join('')
+    : '<div class="msg info">Nothing open and free matches that right now. Try words like study, food, prayer, gym, wifi.</div>';
+}
+async function chooseRec(i){
+  var x = recList[i];
+  await api('choose', {roll:user.id, need:recNeed, fac:x.fac});
+  document.getElementById('rr' + i).innerHTML = routeHtml(x.path, x.metres);
+}
+
+// ---- booking ----
+async function vBook(){
+  var r = await api('facilities', {mode:'bookable'}), facs = r.items.map(facFrom), sel = val('bfac') || (facs[0] ? facs[0].id : '');
+  var date = val('bdate') || todayStr(1), mine = await api('mybookings', {roll:user.id});
+  return '<div class="card"><h2>Book a facility</h2>' + noteHtml() +
+    '<div class="row"><div><label>Facility</label><select id="bfac">' + facs.map(function(f){ return '<option value="' + f.id + '"' + (f.id === sel ? ' selected' : '') + '>' + esc(f.name) + '</option>'; }).join('') + '</select></div>' +
+    '<div><label>Date</label><input id="bdate" type="date" value="' + date + '"></div>' +
+    '<div><label>Slot (1-6)</label><select id="bslot"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div></div>' +
+    '<button class="btn alt" onclick="showSlots()">Show slots</button> <button class="btn" onclick="doBook(\'book\')">Book / join waitlist</button> <button class="btn red" onclick="doBook(\'cancelbook\')">Cancel my booking</button>' +
+    '<pre id="slotsOut" style="background:#f4f6fb;border-radius:8px;padding:10px;margin-top:12px;display:none"></pre></div>' +
+    '<div class="card"><h2>My bookings</h2>' + (mine.lines.length ? mine.lines.map(function(l){ return '<div class="item">' + esc(l) + '</div>'; }).join('') : '<div class="s">No bookings yet.</div>') + '</div>';
+}
+async function showSlots(){
+  var r = await api('slots', {fac:val('bfac'), date:ymd('bdate')}), o = document.getElementById('slotsOut');
+  o.style.display = 'block'; o.textContent = r.ok ? r.text : 'Unknown facility.';
+}
+async function doBook(what){
+  var r = await api(what, {fac:val('bfac'), date:ymd('bdate'), slot:val('bslot'), roll:user.id}), c = r.code, fac = val('bfac'), d = val('bdate'), s = val('bslot');
+  if (what === 'book') setNote(c === 0 ? 'ok' : c > 0 ? 'info' : 'bad', c === 0 ? 'Slot booked.' : c > 0 ? 'Slot taken. You are number ' + c + ' on the waitlist.' : c === -2 ? 'You already booked or are waiting for this slot.' : 'Invalid facility, date or slot.');
+  else setNote(c >= 0 ? 'ok' : 'bad', c === 1 ? 'Cancelled. The next person on the waitlist got the slot.' : c === 0 ? 'Cancelled.' : 'Booking not found.');
+  await render();
+  document.getElementById('bfac').value = fac; document.getElementById('bdate').value = d; document.getElementById('bslot').value = s; showSlots();
+}
+
+// ---- events ----
+function eventCard(e, withReg, adminBtn){
+  var past = e.dt <= nowDT(), btn = '';
+  if (adminBtn) btn = '<button class="btn red sm" onclick="cancelEvent(' + e.id + ')">Cancel event</button>';
+  else if (withReg){
+    if (e.registered) btn = '<span class="pill ok">Registered</span>';
+    else if (past) btn = '<span class="pill bad">Over</span>';
+    else if (e.reg >= e.cap) btn = '<span class="pill bad">Full</span>';
+    else btn = '<button class="btn sm" onclick="regEvent(' + e.id + ')">Register</button>';
+  }
+  return '<div class="item"><div><div class="t">[' + e.id + '] ' + esc(e.title) + '</div><div class="s">' + fmtDT(e.dt) + ' &middot; @ ' + esc(locName(e.loc)) + ' &middot; (' + e.reg + '/' + e.cap + ') &middot; ' + esc(e.org) + '</div></div><div>' + btn + '</div></div>';
+}
+async function vEvents(){
+  var t = tab || 'upcoming', head = '';
+  if (t === 'date') head = '<label>Date</label><input id="edate" type="date" value="' + (window._evDate || todayStr(0)) + '" onchange="window._evDate=this.value;go(\'events\',\'date\')">';
+  var r = await api('events', {mode:t, roll:user.id, date:t === 'date' ? (window._evDate || todayStr(0)).replace(/-/g, '') : ''});
+  var tabs = [['upcoming','Upcoming'],['week','This week'],['date','By date'],['mine','My events']];
+  return '<div class="card"><h2>Events</h2>' + noteHtml() + '<div class="tabs">' + tabs.map(function(x){ return '<button class="' + (t === x[0] ? 'on' : '') + '" onclick="go(\'events\',\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('') + '</div>' + head +
+    (r.items.length ? r.items.map(function(it){ return eventCard(evFrom(it), true); }).join('') : '<div class="msg info">No events here.</div>') + '</div>';
+}
+async function regEvent(id){
+  var r = await api('eventreg', {id:id, roll:user.id});
+  var m = {'0':['ok','Registered successfully.'], '-1':['bad','No such event.'], '-2':['bad','This event is already over.'], '-3':['bad','Sorry, this event is full.'], '-4':['bad','You are already registered for this event.']}[String(r.code)];
+  setNote(m[0], m[1]); render();
+}
+
+// ---- requests ----
+var CATS = ['HOSTEL_MAINTENANCE','LAB_PC_FAULT','WIFI','CLASSROOM_AC','TRANSPORT','CAFETERIA','OTHER'];
+async function vReq(){
+  var mine = await api('myreq', {roll:user.id}), tr = '';
+  if (tab === 'track'){
+    var r = await api('track', {id:val('tid')});
+    tr = r.ok ? '<div class="item"><div><div class="t">' + esc(r.text) + '</div><div class="s">Queue position: ' + (r.pos || 'not queued') + '</div></div>' + pill(r.status) + '</div>' : '<div class="msg bad">Request not found.</div>';
+  }
+  return '<div class="card"><h2>Submit a request</h2>' + noteHtml() +
+    '<div class="row"><div><label>Category</label><select id="qcat">' + CATS.map(function(c){ return '<option>' + c + '</option>'; }).join('') + '</select></div><div><label>Location</label><select id="qloc">' + locOptions(14) + '</select></div></div>' +
+    '<label>Description</label><textarea id="qdesc" rows="2"></textarea><label><input id="qurg" type="checkbox">Urgent</label><button class="btn" onclick="doSubmitReq()">Submit</button></div>' +
+    '<div class="card"><h2>Track a request</h2><div class="row"><div><input id="tid" type="number" placeholder="Request ID" value="' + esc(val('tid')) + '"></div></div><button class="btn" onclick="go(\'req\',\'track\')">Track</button>' + tr + '</div>' +
+    '<div class="card"><h2>My requests</h2>' + reqList(mine.items) + '</div>';
+}
+function reqList(items){ return items.length ? items.map(function(r){ return '<div class="item"><div><div class="t">' + esc(r.text) + '</div>' + (r.pos ? '<div class="s">Queue position: ' + r.pos + '</div>' : '') + '</div>' + pill(r.status) + '</div>'; }).join('') : '<div class="s">None yet.</div>'; }
+async function doSubmitReq(){
+  if (!val('qdesc')){ setNote('bad', 'Please describe the problem.'); render(); return; }
+  var r = await api('submitreq', {roll:user.id, cat:val('qcat'), loc:val('qloc'), desc:val('qdesc'), urgent:chk('qurg')});
+  if (r.id === -1) setNote('bad', 'Invalid category.'); else setNote('ok', 'Request #' + r.id + ' submitted. Queue position: ' + r.pos);
+  go('req');
+}
+
+// ---- dashboard ----
+async function vDash(){
+  var b = await api('mybookings', {roll:user.id}), e = await api('events', {mode:'mine', roll:user.id}), q = await api('myreq', {roll:user.id});
+  return '<div class="card"><h2>My dashboard</h2>' + noteHtml() + '<div style="color:#64708a">' + esc(user.profile) + '</div></div>' +
+    '<div class="card"><h2>My bookings</h2>' + (b.lines.length ? b.lines.map(function(l){ return '<div class="item">' + esc(l) + '</div>'; }).join('') : '<div class="s">No bookings.</div>') + '</div>' +
+    '<div class="card"><h2>My events</h2>' + (e.items.length ? e.items.map(function(it){ return eventCard(evFrom(it), false); }).join('') : '<div class="s">No registered events.</div>') + '</div>' +
+    '<div class="card"><h2>My requests</h2>' + reqList(q.items) + '</div>';
+}
+
+// ---- admin: facilities ----
+async function vAFac(){
+  var r = await api('facilities', {mode:'all'}), items = r.items.map(facFrom);
+  return '<div class="card"><h2>Add facility</h2>' + noteHtml() +
+    '<div class="row"><div><label>ID</label><input id="nid" placeholder="LAB-NEW"></div><div><label>Name</label><input id="nname"></div><div><label>Category</label><input id="ncat" placeholder="LAB"></div><div><label>Location</label><select id="nloc">' + locOptions(5) + '</select></div></div>' +
+    '<div class="row"><div><label>Capacity</label><input id="ncap" type="number" value="20"></div><div><label>Opens</label><input id="nopen" value="08:00"></div><div><label>Closes</label><input id="nclose" value="17:00"></div><div><label>Contact</label><input id="ncontact" value="-"></div></div>' +
+    '<label>Tags (comma separated)</label><input id="ntags" placeholder="WIFI,COMPUTER"><label><input id="nbook" type="checkbox">Bookable</label><button class="btn" onclick="addFac()">Add facility</button></div>' +
+    '<div class="card"><h2>All facilities</h2>' + items.map(function(f){
+      return '<div class="item"><div><div class="t">' + esc(f.name) + ' <span class="s">(' + esc(f.id) + ')</span></div><div class="s">' + esc(locName(f.loc)) + ' &middot; ' + f.occ + '/' + f.cap + ' inside (' + f.pct + '%)</div></div>' +
+        '<div style="display:flex;gap:6px;align-items:center"><input id="occ_' + esc(f.id) + '" type="number" value="' + f.occ + '" style="width:80px"><button class="btn sm" onclick="setOcc(\'' + f.id + '\')">Update</button><button class="btn red sm" onclick="removeFac(\'' + f.id + '\')">Remove</button></div></div>'; }).join('') + '</div>';
+}
+async function addFac(){
+  var r = await api('addfac', {by:user.id, id:val('nid'), name:val('nname'), cat:val('ncat') || 'OTHER', loc:val('nloc'), cap:val('ncap'), open:val('nopen'), close:val('nclose'), book:chk('nbook'), tags:val('ntags'), contact:val('ncontact') || '-'});
+  setNote(r.ok ? 'ok' : 'bad', r.ok ? 'Facility added.' : 'Not added: check the ID (must be new), name, times (08:00 style, close after open) and capacity.'); render();
+}
+async function setOcc(id){ var r = await api('setocc', {by:user.id, id:id, v:val('occ_' + id)}); setNote(r.ok ? 'ok' : 'bad', r.ok ? 'Occupancy updated.' : 'Facility not found.'); render(); }
+async function removeFac(id){ if (!confirm('Remove ' + id + '?')) return; var r = await api('rmfac', {by:user.id, id:id}); setNote(r.ok ? 'ok' : 'bad', r.ok ? 'Facility removed.' : 'Facility not found.'); render(); }
+
+// ---- admin: events ----
+async function vAEvents(){
+  var r = await api('events', {mode:'all', roll:user.id});
+  return '<div class="card"><h2>Add event</h2>' + noteHtml() +
+    '<div class="row"><div><label>Title</label><input id="etitle"></div><div><label>Organizer</label><input id="eorg"></div><div><label>Category</label><input id="ecat" placeholder="SPORTS"></div></div>' +
+    '<div class="row"><div><label>Date</label><input id="edt" type="date" value="' + todayStr(1) + '"></div><div><label>Time (HH:MM)</label><input id="etime" value="14:30"></div><div><label>Location</label><select id="eloc">' + locOptions(8) + '</select></div><div><label>Capacity</label><input id="ecap" type="number" value="100"></div></div>' +
+    '<button class="btn" onclick="addEvent()">Add event</button></div>' +
+    '<div class="card"><h2>All events (' + r.items.length + ')</h2>' + r.items.map(function(it){ return eventCard(evFrom(it), false, true); }).join('') + '</div>';
+}
+async function addEvent(){
+  if (!val('etitle') || !val('eorg')){ setNote('bad', 'Title and organizer are required.'); render(); return; }
+  var r = await api('addevent', {by:user.id, title:val('etitle'), org:val('eorg'), cat:val('ecat') || 'OTHER', date:ymd('edt'), time:val('etime'), loc:val('eloc'), cap:val('ecap')});
+  setNote(r.id === -1 ? 'bad' : 'ok', r.id === -1 ? 'Event not added (use a real future date, a time like 14:30, and capacity above 0).' : 'Event added with ID ' + r.id); render();
+}
+async function cancelEvent(id){ if (!confirm('Cancel event ' + id + '?')) return; var r = await api('cancelevent', {by:user.id, id:id}); setNote(r.ok ? 'ok' : 'bad', r.ok ? 'Event cancelled.' : 'No such event.'); render(); }
+
+// ---- admin: requests ----
+async function vAReq(){
+  var r = await api('reqqueue', {by:user.id});
+  return '<div class="card"><h2>Request queue</h2>' + noteHtml() + '<div style="color:#64708a">Pending in queue: <b>' + r.pending + '</b> (urgent ones are served first)</div>' +
+    (r.pending ? '<pre style="background:#f4f6fb;border-radius:8px;padding:10px;margin-top:12px;white-space:pre-wrap">' + esc(r.text) + '</pre>' : '<div class="msg info">The queue is empty.</div>') +
+    '<h3>Process next request</h3><div class="row"><div><label>New status</label><select id="pstatus"><option>IN_PROGRESS</option><option>RESOLVED</option><option>REJECTED</option></select></div><div><label>Remark</label><input id="premark"></div></div>' +
+    '<button class="btn" onclick="doProcess()">Process next</button></div>';
+}
+async function doProcess(){
+  var r = await api('process', {by:user.id, status:val('pstatus'), remark:val('premark')});
+  setNote(r.ok ? 'ok' : 'info', r.ok ? 'Request #' + r.id + ' is now ' + r.status + '.' : 'The queue is empty.'); render();
+}
+
+(async function(){ try { locs = (await api('locations')).locations; } catch (e) {} render(); })();
+</script>
+</body>
+</html>
