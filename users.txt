@@ -1,0 +1,10 @@
+# STUDENT: id|name|hash|STUDENT|program|batch|hostelite(Y/N)
+# ADMIN:   id|name|hash|ADMIN|office
+# passwords: student123 -> 3460713922, admin123 -> 407908580, hostel123 -> 1603612458
+23F-3041|Ali Raza|3460713922|STUDENT|BSCS|2023|Y
+23F-3102|Ayesha Noor|3460713922|STUDENT|BSAI|2023|Y
+24F-0517|Hamza Iqbal|3460713922|STUDENT|BSEE|2024|N
+22F-8820|Fatima Khalid|3460713922|STUDENT|BSSE|2022|N
+ADM-IT01|Usman Tariq|407908580|ADMIN|IT Office
+ADM-HS01|Hostel Warden|1603612458|ADMIN|Hostel Office
+ADM-SA01|Student Affairs Desk|407908580|ADMIN|Student Affairs

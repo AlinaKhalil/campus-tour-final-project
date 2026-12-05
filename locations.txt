@@ -1,0 +1,18 @@
+# id|code|name|type|description
+0|GATE|Main Gate|ENTRY|Main entrance on Faisalabad-Chiniot Road, security desk
+1|PARK|Parking|ENTRY|Car and bike parking
+2|BUS|Bus Point|TRANSPORT|University buses arrive and leave here
+3|ADMIN|Admin Block|ADMIN|Director office, admissions, academic office, accounts
+4|LAWN|Central Lawn|OPEN|Main junction between the blocks
+5|AB1|Academic Block 1|ACADEMIC|CS, SE and AI classrooms and computing labs
+6|AB2|Academic Block 2|ACADEMIC|EE classrooms and engineering labs, BBA rooms
+7|LIB|Library|ACADEMIC|Reading hall, digital section, group study rooms
+8|AUD|Auditorium|EVENT|Seminars, convocation, society events
+9|CAFE|Cafeteria|FOOD|Main cafeteria
+10|MOSQ|Mosque|PRAYER|Campus mosque
+11|MED|Medical Room|HEALTH|First aid and duty doctor
+12|GRND|Sports Ground|SPORTS|Cricket and football ground
+13|SPORTS|Sports Complex|SPORTS|Gym and indoor sports
+14|BH|Boys Hostel|HOSTEL|Boys residence
+15|GH|Girls Hostel|HOSTEL|Girls residence
+16|MESS|Hostel Mess|FOOD|Hostel dining hall
