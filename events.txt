@@ -1,8 +1,7 @@
-# id|title|organizer|category|YYYYMMDDHHMM|locId|capacity|registered
 1001|Speed Programming Contest|ACM Student Chapter|COMPETITION|202611251400|5|120|2
 1007|Blood Donation Camp|Social Welfare Society|SOCIAL|202611271000|4|80|1
 1003|Inter-Batch Cricket Final|Sports Society|SPORTS|202611281530|12|500|0
 1004|Intro to Machine Learning Workshop|AI Society|WORKSHOP|202611301100|5|40|0
 1002|Career Fair 2026|Career Services Office|CAREER|202612021000|8|400|1
-1005|Annual Qawwali Night|Literary and Cultural Society|CULTURAL|202612051930|8|400|0
-1006|Final Year Project Expo|Department of Computing|EXPO|202612151000|8|300|0
+1005|Annual Qawwali Night|Literary and Cultural Society|CULTURAL|202612051930|8|400|1
+1006|Final Year Project Expo|Department of Computing|EXPO|202612151000|8|300|1
