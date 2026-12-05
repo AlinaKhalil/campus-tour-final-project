@@ -1,1 +1,1 @@
-# campus-tour-final-project
+# campusAI-fast-nuces-cfd
